@@ -1,0 +1,139 @@
+version: 2
+
+models:
+  - name: clutch_mart_pbl__business_goal_for_manual_classification
+    description: |
+      Business goal mart model prepared for manual classification of lead intentions.
+      This model extracts all leads with business goals for export to Google Sheets 
+      where they can be manually categorized and analyzed.
+      
+      Purpose:
+      - Extract business goal text for classification
+      - Provide context for better categorization
+      - Track classification status and metadata
+      - Enable pattern analysis for lead qualification
+      
+      Usage:
+      1. Export to Google Sheets for manual review
+      2. Classify business goals into categories
+      3. Identify patterns and keywords
+      4. Feed insights back into qualification logic
+      
+    columns:
+      - name: order_id
+        description: Unique order identifier
+        data_tests:
+          - not_null
+          - unique
+          
+      - name: display_order
+        description: Sequential order for display purposes (most recent first)
+        data_tests:
+          - not_null
+          - unique
+          
+      - name: lead_row_number
+        description: Unique sequential number for each lead (oldest first)
+        data_tests:
+          - not_null
+          - unique
+          
+      - name: answer_business_goal
+        description: The business goal text provided by the lead (main field for analysis)
+        data_tests:
+          - not_null
+          
+      - name: lead_link
+        description: Direct link to the Project Builder Lead details page in Clutch Bastion admin interface
+        data_tests:
+          - not_null
+          
+      - name: business_goal_category
+        description: Primary category assigned during manual classification (e.g., 'Web Development', 'Digital Marketing', 'Branding')
+        
+      - name: business_goal_subcategory
+        description: Secondary category for more specific classification
+        
+      - name: business_goal_keywords
+        description: Key terms extracted from the business goal
+        
+      - name: business_goal_intent
+        description: Classified intent (e.g., 'redesign', 'new_build', 'optimization', 'migration')
+        
+      - name: classification_notes
+        description: Manual notes added during classification
+        
+      - name: needs_review
+        description: Flag for goals that need additional review
+        
+      - name: classified_at
+        description: Timestamp when the goal was classified
+        
+      - name: classified_by
+        description: User who performed the classification
+        
+      - name: triage_status
+        description: Current triage status (approved, rejected, requires_review)
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['approved', 'rejected', 'requires_review', null]
+              
+      - name: lead_qualification
+        description: Lead quality level (High, Medium, Low, Not qualified)
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['High', 'Medium', 'Low', 'Not qualified', null]
+              
+      - name: is_qualified
+        description: Boolean flag indicating if lead is qualified
+        
+      - name: status
+        description: Lead form completion status (various stages of the form)
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['submitted', 'contact_info', 'company_name_description', 'location', 'budget', 'company_website', 'company_size', 'ready_to_submit', 'business_goal', 'seo_importance_of_project']
+              config:
+                severity: warn
+              
+      - name: conversion_event_time_ny
+        description: Timestamp of conversion event in NY timezone
+        data_tests:
+          - not_null
+          
+      - name: conversion_event_date_ny
+        description: Date of conversion event in NY timezone
+        data_tests:
+          - not_null
+          
+      - name: conversion_year_month
+        description: Year-month of conversion (YYYYMM format)
+        
+      - name: updated_time_ny
+        description: Timestamp when record was last updated in NY timezone
+        
+      - name: answer_budget
+        description: Budget range provided by lead
+        
+      - name: answer_company_size
+        description: Company size provided by lead
+        
+      - name: answer_location_preference
+        description: Location preference for service provider
+        
+      - name: main_service_line
+        description: Primary service line interested in
+        
+      - name: has_gclid
+        description: Whether lead has Google Click ID
+        
+      - name: has_email
+        description: Whether lead has hashed email address
+        
+      - name: has_phone
+        description: Whether lead has hashed phone number
+        
+      - name: _dbt_loaded_at
+        description: Timestamp when record was loaded to staging

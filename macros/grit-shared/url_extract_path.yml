@@ -1,0 +1,10 @@
+version: 2
+
+macros:
+  - name: url_extract_path
+    description: 'Extracts the path component from a URL, handling both full URLs and path-only values'
+    arguments:
+      - name: url
+        description: >
+          The URL or path to extract from. Can be a full URL with protocol,
+          a domain without protocol, or an already extracted path.

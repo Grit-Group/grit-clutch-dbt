@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: metricflow_time_spine_hourly
+    description: |
+      Hourly time spine table for MetricFlow. Contains one row per hour from 2024-01-01 to 2030-12-31.
+      Used for time-based joins and ensuring complete time series in metrics at hourly granularity.
+    time_spine:
+      standard_granularity_column: date_hour
+    columns:
+      - name: date_hour
+        description: "Timestamp at hour granularity for MetricFlow time spine"
+        data_type: timestamp
+        granularity: hour
+        data_tests:
+          - not_null
+          - unique
+      - name: date_day
+        description: "Date at day granularity derived from hour"
+        data_type: date
+        granularity: day

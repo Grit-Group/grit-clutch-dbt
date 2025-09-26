@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: metricflow_time_spine
+    description: |
+      Time spine table for MetricFlow. Contains one row per day from 2020-01-01 to 2030-12-31.
+      Used for time-based joins and ensuring complete time series in metrics.
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        description: "Date at day granularity for MetricFlow time spine"
+        data_type: date
+        granularity: day
+        data_tests:
+          - not_null
+          - unique
+      - name: month_day
+        description: "Day of the month (1-31) for comparing cumulative metrics across different months on the same day"
+        data_type: integer
+        granularity: day
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+                quote: false

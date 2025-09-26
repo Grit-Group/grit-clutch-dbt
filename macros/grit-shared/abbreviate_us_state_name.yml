@@ -1,0 +1,13 @@
+version: 2
+
+macros:
+  - name: abbreviate_us_state_name
+    description: >
+      Converts US state names to their standard two-letter USPS abbreviations.
+      Features case-insensitive matching, handles all 50 states plus District of Columbia,
+      returns NULL for empty strings, and returns the original value if not a recognized state name.
+    arguments:
+      - name: state_name
+        description: >
+          The column or value containing state names to abbreviate. Can be full state names
+          in any case (e.g., 'California', 'california', 'CALIFORNIA' all return 'CA').

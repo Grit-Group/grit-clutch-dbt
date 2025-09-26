@@ -1,0 +1,164 @@
+version: 2
+
+sources:
+  - name: clutch_source__google_sheets
+    description: "Clutch data from Google Sheets for manual classification and analysis"
+    database: "grit-clutch"
+    schema: "dbt_source__google_sheets"
+    loader: DBT
+    tables:
+      - name: business_goal_manual_classification
+        description: "Google Sheet with business goals for manual classification and AI-assisted analysis"
+        external:
+          options:
+            format: GOOGLE_SHEETS
+            uris: ['https://docs.google.com/spreadsheets/d/13c38B671cfLbfztJF0VLEo6XVfPy2Bp7pGCe2AMBkwU/']
+            sheet_range: leads_to_manually_classify
+            skip_leading_rows: 1
+        meta:
+          contains_pii: true
+          owner: "Product Team"
+        columns:
+          - name: display_order
+            description: "Sequential order for display purposes (most recent first)"
+            data_type: string
+            
+          - name: lead_row_number
+            description: "Unique sequential number for each lead (oldest first)"
+            data_type: string
+            
+          - name: order_id
+            description: "Unique order identifier"
+            data_type: string
+            
+          - name: answer_business_goal
+            description: "The business goal text provided by the lead"
+            data_type: string
+
+          - name: lead_link
+            description: "Direct link to the Project Builder search results page filtered to this lead"
+            data_type: string
+            
+          - name: business_goal_category
+            description: "Primary category assigned during manual classification"
+            data_type: string
+            
+          - name: business_goal_subcategory
+            description: "Secondary category for more specific classification"
+            data_type: string
+            
+          - name: business_goal_keywords
+            description: "Key terms extracted from the business goal"
+            data_type: string
+            
+          - name: business_goal_intent
+            description: "Classified intent (e.g., 'redesign', 'new_build', 'optimization')"
+            data_type: string
+            
+          - name: classification_notes
+            description: "Manual notes added during classification"
+            data_type: string
+            
+          - name: needs_review
+            description: "Flag for goals that need additional review"
+            data_type: string
+            
+          - name: classified_at
+            description: "Timestamp when the goal was classified"
+            data_type: string
+            
+          - name: classified_by
+            description: "User who performed the classification"
+            data_type: string
+            
+          - name: triage_status
+            description: "Current triage status (approved, rejected, requires_review)"
+            data_type: string
+            
+          - name: lead_qualification
+            description: "Lead quality level (High, Medium, Low, Not qualified)"
+            data_type: string
+            
+          - name: is_qualified
+            description: "Boolean flag indicating if lead is qualified"
+            data_type: string
+            
+          - name: status
+            description: "Lead form completion status"
+            data_type: string
+            
+          - name: conversion_event_time_ny
+            description: "Timestamp of conversion event in NY timezone"
+            data_type: string
+            
+          - name: conversion_event_date_ny
+            description: "Date of conversion event in NY timezone"
+            data_type: string
+            
+          - name: conversion_year_month
+            description: "Year-month of conversion (YYYYMM format)"
+            data_type: string
+            
+          - name: updated_time_ny
+            description: "Timestamp when record was last updated in NY timezone"
+            data_type: string
+            
+          - name: answer_budget
+            description: "Budget range provided by lead"
+            data_type: string
+            
+          - name: answer_company_size
+            description: "Company size provided by lead"
+            data_type: string
+            
+          - name: answer_location_preference
+            description: "Location preference for service provider"
+            data_type: string
+            
+          - name: main_service_line
+            description: "Primary service line interested in"
+            data_type: string
+            
+          - name: has_gclid
+            description: "Whether lead has Google Click ID"
+            data_type: string
+            
+          - name: has_email
+            description: "Whether lead has hashed email address"
+            data_type: string
+            
+          - name: has_phone
+            description: "Whether lead has hashed phone number"
+            data_type: string
+            
+          - name: _dbt_loaded_at
+            description: "Timestamp when record was loaded to staging"
+            data_type: string
+            
+          - name: _is_manually_unqualified
+            description: "Manual flag indicating the lead was unqualified during review"
+            data_type: string
+            
+          - name: _ai_prompt__biz_goal_boolean
+            description: "AI classification: Is this a legitimate business goal?"
+            data_type: string
+            
+          - name: _ai_prompt__not_offering_services_boolean
+            description: "AI classification: Is the lead not offering services?"
+            data_type: string
+            
+          - name: _ai_prompt__combo_boolean
+            description: "AI classification: Combined classification result"
+            data_type: string
+            
+          - name: _ai_prompt__biz_goal_20250819
+            description: "AI prompt response for business goal analysis (August 2025)"
+            data_type: string
+            
+          - name: _ai_prompt__not_offering_services_20250819
+            description: "AI prompt response for service offering analysis (August 2025)"
+            data_type: string
+            
+          - name: _ai_prompt__combo_20250819
+            description: "AI prompt combined response (August 2025)"
+            data_type: string

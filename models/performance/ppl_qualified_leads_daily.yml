@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: ppl_qualified_leads_daily
+    description: |
+      Daily aggregation of form starts and qualified leads from PPL (Pay-Per-Lead) submissions.
+      Form starts represent any lead entering the system (first touchpoint).
+      Qualified leads are filtered to leads where is_qualified != false.
+      Includes service line breakdowns for Web Development and Search Engine Optimization.
+      Zero-fills missing dates using the calendar dimension.
+    config:
+      materialized: view
+    columns:
+      - name: date
+        description: Date of lead submission
+        data_tests:
+          - not_null
+          - unique
+      - name: form_starts_actual
+        description: Count of distinct form starts (any lead entering the system) on this date
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+      - name: form_starts_web_dev
+        description: Count of form starts for Web Development service line
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+      - name: form_starts_seo
+        description: Count of form starts for Search Engine Optimization service line
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+      - name: qualified_leads_actual
+        description: Count of distinct qualified leads (order_ids) on this date
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+      - name: qualified_leads_web_dev
+        description: Count of qualified leads for Web Development service line
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+      - name: qualified_leads_seo
+        description: Count of qualified leads for Search Engine Optimization service line
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0

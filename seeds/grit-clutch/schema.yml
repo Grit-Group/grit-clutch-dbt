@@ -1,0 +1,81 @@
+version: 2
+
+seeds:
+  - name: google_ads_search_terms_v20250807
+    description: Google Ads search terms data with performance metrics and conversion tracking (July 9, 2025 - August 8, 2025)
+    config:
+      enabled: true
+      project: "grit-clutch"
+      schema: seeds
+      delimiter: ","
+      quote_columns: false
+      column_types:
+        day: date
+        clicks: integer
+        impressions: integer
+        cost: float
+        ppl_complete_form_all_conversions: float
+        ppl_submit_form_all_conversions: float
+        ppl_start_form_all_conversions: float
+        submit_ppl_form_gads_api_2025_08_06: float
+        contact_info_api_2025_08_06: float
+    columns:
+      - name: day
+        description: Date of the search term performance
+        data_tests:
+          - not_null
+      
+      - name: campaign
+        description: Google Ads campaign name
+        data_tests:
+          - not_null
+      
+      - name: ad_group
+        description: Ad group within the campaign
+        data_tests:
+          - not_null
+      
+      - name: search_keyword
+        description: The keyword that triggered the ad
+      
+      - name: search_term
+        description: The actual search term entered by the user
+        data_tests:
+          - not_null
+      
+      - name: clicks
+        description: Number of clicks on the ad
+        data_tests:
+          - not_null
+      
+      - name: impressions
+        description: Number of impressions (times ad was shown)
+        data_tests:
+          - not_null
+      
+      - name: currency_code
+        description: Currency code for cost values
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['USD']
+      
+      - name: cost
+        description: Cost of the clicks in the specified currency
+        data_tests:
+          - not_null
+      
+      - name: ppl_complete_form_all_conversions
+        description: Project Builder Lead form completion conversions (GA4 to Google Ads integration)
+      
+      - name: ppl_submit_form_all_conversions
+        description: Project Builder Lead form submission conversions (GA4 to Google Ads integration)
+      
+      - name: ppl_start_form_all_conversions
+        description: Project Builder Lead form start conversions (GA4 to Google Ads integration)
+      
+      - name: submit_ppl_form_gads_api_2025_08_06
+        description: PPL form submissions via Google Ads API (as of 2025-08-06)
+      
+      - name: contact_info_api_2025_08_06
+        description: Contact info submissions via API (as of 2025-08-06)

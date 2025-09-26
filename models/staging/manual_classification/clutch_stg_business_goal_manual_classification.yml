@@ -1,0 +1,172 @@
+version: 2
+
+models:
+  - name: clutch_stg_business_goal_manual_classification
+    description: |
+      Staging model for business goal manual classification data from Google Sheets.
+      This view is used to integrate manually classified leads with Hightouch for
+      syncing to downstream systems. The data includes both human manual classifications
+      and AI-assisted classifications for lead qualification analysis.
+      
+      Purpose:
+      - Stage manual classification data from Google Sheets
+      - Provide clean, typed data for Hightouch integration
+      - Enable feedback loop from manual review to automated systems
+      
+    columns:
+      - name: display_order
+        description: "Sequential order for display purposes (most recent first)"
+        data_type: int64
+        
+      - name: lead_row_number
+        description: "Unique sequential number for each lead (oldest first)"
+        data_type: int64
+        
+      - name: order_id
+        description: "Unique order identifier"
+        data_type: string
+        data_tests:
+          - unique
+          - not_null
+          
+      - name: answer_business_goal
+        description: "The business goal text provided by the lead"
+        data_type: string
+        
+      - name: business_goal_category
+        description: "Primary category assigned during manual classification (e.g., 'Web Development', 'Digital Marketing')"
+        data_type: string
+        
+      - name: business_goal_subcategory
+        description: "Secondary category for more specific classification"
+        data_type: string
+        
+      - name: business_goal_keywords
+        description: "Key terms extracted from the business goal"
+        data_type: string
+        
+      - name: business_goal_intent
+        description: "Classified intent (e.g., 'redesign', 'new_build', 'optimization', 'migration')"
+        data_type: string
+        
+      - name: classification_notes
+        description: "Manual notes added during classification"
+        data_type: string
+        
+      - name: needs_review
+        description: "Flag for goals that need additional review"
+        data_type: boolean
+        
+      - name: classified_at
+        description: "Timestamp when the goal was classified"
+        data_type: timestamp
+        
+      - name: classified_by
+        description: "User who performed the classification"
+        data_type: string
+        
+      - name: triage_status
+        description: "Current triage status (approved, rejected, requires_review)"
+        data_type: string
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['approved', 'rejected', 'requires_review', null]
+              
+      - name: lead_qualification
+        description: "Lead quality level (High, Medium, Low, Not qualified)"
+        data_type: string
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['High', 'Medium', 'Low', 'Not qualified', null]
+              
+      - name: is_qualified
+        description: "Boolean flag indicating if lead is qualified"
+        data_type: boolean
+        
+      - name: status
+        description: "Lead form completion status"
+        data_type: string
+        
+      - name: conversion_event_time_ny
+        description: "Timestamp of conversion event in NY timezone"
+        data_type: timestamp
+        
+      - name: conversion_event_date_ny
+        description: "Date of conversion event in NY timezone"
+        data_type: date
+        
+      - name: conversion_year_month
+        description: "Year-month of conversion (YYYYMM format)"
+        data_type: int64
+        
+      - name: updated_time_ny
+        description: "Timestamp when record was last updated in NY timezone"
+        data_type: timestamp
+        
+      - name: answer_budget
+        description: "Budget range provided by lead"
+        data_type: string
+        
+      - name: answer_company_size
+        description: "Company size provided by lead"
+        data_type: string
+        
+      - name: answer_location_preference
+        description: "Location preference for service provider"
+        data_type: string
+        
+      - name: main_service_line
+        description: "Primary service line interested in"
+        data_type: string
+        
+      - name: has_gclid
+        description: "Whether lead has Google Click ID"
+        data_type: boolean
+        
+      - name: has_email
+        description: "Whether lead has hashed email address"
+        data_type: boolean
+        
+      - name: has_phone
+        description: "Whether lead has hashed phone number"
+        data_type: boolean
+        
+      - name: _dbt_loaded_at
+        description: "Timestamp when record was loaded to staging"
+        data_type: timestamp
+        
+      - name: _is_manually_unqualified
+        description: "Manual flag indicating the lead was unqualified during human review"
+        data_type: boolean
+        
+      - name: _ai_prompt__biz_goal_boolean
+        description: "AI classification: Is this a legitimate business goal? (TRUE = legitimate goal)"
+        data_type: boolean
+        
+      - name: _ai_prompt__not_offering_services_boolean
+        description: "AI classification: Is the lead not offering services? (TRUE = not offering services, likely a vendor)"
+        data_type: boolean
+        
+      - name: _ai_prompt__combo_boolean
+        description: "AI classification: Combined classification result based on multiple factors"
+        data_type: boolean
+        
+      - name: _ai_prompt__biz_goal_20250819
+        description: "AI prompt response for business goal analysis - detailed reasoning (August 2025 version)"
+        data_type: string
+        
+      - name: _ai_prompt__not_offering_services_20250819
+        description: "AI prompt response for service offering analysis - detailed reasoning (August 2025 version)"
+        data_type: string
+        
+      - name: _ai_prompt__combo_20250819
+        description: "AI prompt combined response with full analysis (August 2025 version)"
+        data_type: string
+        
+      - name: _staged_at
+        description: "Timestamp when the record was staged in this view"
+        data_type: timestamp
+        data_tests:
+          - not_null

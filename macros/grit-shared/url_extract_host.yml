@@ -1,0 +1,8 @@
+version: 2
+
+macros:
+  - name: url_extract_host
+    description: '{{ doc("url_extract_host__description") }}'
+    arguments:
+      - name: url
+        description: '{{ doc("url_extract_host__argument_url__description") }}'

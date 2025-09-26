@@ -1,0 +1,14 @@
+version: 2
+
+macros:
+  - name: abbreviate_country_name
+    description: >
+      Converts country names to ISO 2-letter country codes. Handles common country names and variations
+      including United States (USA, US, United States of America), United Kingdom, Canada (CAN, CA),
+      and major European and North American countries. Returns NULL for empty strings and the original
+      value if the country is not recognized.
+    arguments:
+      - name: country_name
+        description: >
+          The column or value containing country names to abbreviate. Accepts various formats
+          and common abbreviations (e.g., 'USA', 'United States', 'US' all return 'US').

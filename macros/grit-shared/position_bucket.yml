@@ -1,0 +1,25 @@
+version: 2
+
+macros:
+  - name: position_bucket
+    description: >
+      Categorizes search engine result positions into meaningful buckets for SEO analysis.
+      This macro helps aggregate position data into ranges that align with common SEO
+      performance tiers and search result pages.
+      
+      Position buckets:
+      - 1-3 (Top 3): Premium visibility positions
+      - 4-10 (First Page): Remaining first page results
+      - 11-20 (Second Page): Second page of search results
+      - 21-30 (Third Page): Third page of search results
+      - 31-50: Positions 31-50
+      - 51-100: Positions 51-100
+      - 100+: Beyond position 100
+      - Unknown: NULL positions
+      - Invalid: Positions <= 0
+    arguments:
+      - name: position_column
+        description: >
+          The column containing search position values. Expected to be a numeric
+          field representing the average position from Google Search Console or
+          similar SEO data sources.

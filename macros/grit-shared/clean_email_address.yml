@@ -1,0 +1,13 @@
+version: 2
+
+macros:
+  - name: clean_email_address
+    description: >
+      Validates and normalizes email addresses by converting to lowercase, trimming whitespace,
+      and returning NULL for values that don't contain an @ symbol. Provides simple but effective
+      email validation that ensures basic email format.
+    arguments:
+      - name: column_name
+        description: >
+          The column containing email addresses to clean. Values without an @ symbol
+          will be converted to NULL.

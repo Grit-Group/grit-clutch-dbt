@@ -1,0 +1,436 @@
+version: 2
+
+models:
+  - name: clutch_stg_pbl__project_builder_leads
+    description: "Staging model for Clutch project builder leads data"
+    latest_version: 5
+    # Contract enforcement moved to version-specific configs below
+    config:
+      contract:
+        enforced: true
+    versions:
+      - v: 5
+        config:
+          alias: clutch_stg_pbl__project_builder_leads
+          contract:
+            enforced: true
+        defined_in: clutch_stg_pbl__project_builder_leads
+        description: "Added conversion_value, main_service_line, and answer fields for business goal, budget, company size, and location preference (2025-08-13)"
+        columns:
+          # v5 includes all columns listed below in the main columns section
+          - include: all
+      - v: 4
+        config:
+          alias: clutch_stg_pbl__project_builder_leads_v4
+          enabled: false
+          contract:
+            enforced: false
+        defined_in: clutch_stg_pbl__project_builder_leads_v4
+        description: "Added America/New_York timezone fields and hourly join keys for cross-model compatibility (2025-08-07)"
+        deprecation_date: 2025-08-20  # Deprecate after v5 migration complete
+        columns:
+          # v4 has all columns except the new v5 additions
+          - include: all
+            exclude:
+              - conversion_value
+              - main_service_line
+              - has_service_line
+              - answer_business_goal
+              - has_business_goal
+              - answer_budget
+              - has_budget
+              - answer_company_size
+              - has_company_size
+              - answer_location_preference
+              - has_location_preference
+              # Date columns added in v5
+              - conversion_year
+              - conversion_month
+              - conversion_quarter
+              - conversion_day_of_month
+              - conversion_day_of_week
+              - conversion_year_month
+              - conversion_year_week
+              - conversion_year_quarter
+              - conversion_week_start_mon
+              - conversion_week_start_sun
+              - conversion_month_start_date
+              - conversion_month_end_date
+              - is_conversion_month_start
+              - is_conversion_month_end
+              - conversion_days_in_month
+              - conversion_remaining_days_in_month
+      - v: 3
+        config:
+          alias: clutch_stg_pbl__project_builder_leads_v3
+          enabled: false
+          contract:
+            enforced: false  # Disabled as v5 is now latest
+        defined_in: clutch_stg_pbl__project_builder_leads_v3
+        description: "Added triage_status, gbraid, and wbraid columns for enhanced attribution tracking (2025-08-06)"
+        deprecation_date: 2025-08-15  # Deprecate after v4 migration complete
+        columns:
+          # v3 has all the same columns as v2 plus triage_status, gbraid, wbraid
+          # but does NOT have the NY timezone fields added in v4
+          - include: all
+            exclude:
+              - conversion_event_hour
+              - conversion_event_date_hour
+              - conversion_event_time_ny
+              - conversion_event_date_ny
+              - conversion_event_hour_ny
+              - conversion_event_date_hour_ny
+              - updated_time_ny
+              - updated_date_ny
+              - conversion_value
+              - main_service_line
+              - has_service_line
+              - answer_business_goal
+              - has_business_goal
+              - answer_budget
+              - has_budget
+              - answer_company_size
+              - has_company_size
+              - answer_location_preference
+              - has_location_preference
+              # Date columns added in v5
+              - conversion_year
+              - conversion_month
+              - conversion_quarter
+              - conversion_day_of_month
+              - conversion_day_of_week
+              - conversion_year_month
+              - conversion_year_week
+              - conversion_year_quarter
+              - conversion_week_start_mon
+              - conversion_week_start_sun
+              - conversion_month_start_date
+              - conversion_month_end_date
+              - is_conversion_month_start
+              - is_conversion_month_end
+              - conversion_days_in_month
+              - conversion_remaining_days_in_month
+      - v: 2
+        config:
+          alias: clutch_stg_pbl__project_builder_leads_v2
+          enabled: false
+          contract:
+            enforced: false  # Contract not enforced on v2 - missing newer columns
+        defined_in: clutch_stg_pbl__project_builder_leads_v2
+        description: "Added prev_lead_minutes column to track time between sequential leads (2025-08-06)"
+        deprecation_date: 2025-08-06
+      - v: 1
+        config:
+          alias: clutch_stg_pbl__project_builder_leads_v1
+          enabled: false
+          contract:
+            enforced: false  # Contract not enforced on v1 - missing newer columns
+        defined_in: clutch_stg_pbl__project_builder_leads_v1
+        description: "Initial version with lead_qualification and is_qualified logic (2025-08-05)"
+        deprecation_date: 2025-08-06
+    columns:
+      - name: order_id
+        description: "Unique identifier for the order"
+        data_type: string
+        constraints:
+          - type: not_null
+        data_tests:
+          - unique
+          - not_null
+          
+      - name: status
+        description: "Current status of the lead form completion stage"
+        data_type: string
+        constraints:
+          - type: not_null
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [
+                  'submitted',           # 3,549 - Final submission completed
+                  'location',            # 6,766 - Location step in form
+                  'contact_info',        # 2,187 - Contact information step
+                  'contact_info_delayed_narrative', # Contact info with delayed narrative (manual addition)
+                  'company_name_description', # 1,715 - Company details step
+                  'company_website',     # 1,809 - Company website step
+                  'business_goal',       # 723 - Business goal step
+                  'company_size',        # 137 - Company size selection
+                  'brand_appearance',    # 93 - Brand appearance preferences
+                  'goal_website_traffic', # 53 - Website traffic goal
+                  'budget',              # 25 - Budget selection
+                  'user_experience_priority', # 12 - UX priority selection
+                  'web_dev_primary_goal', # 11 - Web development primary goal
+                  'goal_inbound_leads',  # 10 - Inbound leads goal
+                  'drive_conversions',   # 9 - Drive conversions goal
+                  'ready_to_submit',     # 4 - Ready to submit confirmation
+                  'seo_primary_goal',    # 1 - SEO primary goal
+                  'seo_importance_of_project' # Additional SEO intent step
+                ]
+              config:
+                severity: warn
+          
+      - name: lead_qualification
+        description: "Lead qualification level (High, Medium, Low, Not qualified, or NULL where NULL means not evaluated yet)"
+        data_type: string
+        
+      - name: is_qualified
+        description: "Boolean flag indicating if lead is qualified (true for Low/Medium/High, false for Not qualified, NULL for not evaluated yet)"
+        data_type: boolean
+        
+      - name: triage_status
+        description: "Status of lead triage process"
+        data_type: string
+        
+      - name: has_triage_status
+        description: "Boolean flag indicating if triage status is present"
+        data_type: boolean
+          
+      - name: conversion_event_time
+        description: "Timestamp when the conversion event occurred"
+        data_type: timestamp
+        constraints:
+          - type: not_null
+        data_tests:
+          - not_null
+          
+      - name: conversion_event_date
+        description: "Date when the conversion event occurred (UTC timezone, derived from conversion_event_time)"
+        data_type: date
+        constraints:
+          - type: not_null
+        data_tests:
+          - not_null
+          
+      - name: conversion_event_hour
+        description: "Hour of the conversion event (0-23 in UTC timezone)"
+        data_type: int64
+        
+      - name: conversion_event_date_hour
+        description: "Date and hour key for joining hourly data (format: YYYY-MM-DD_HH in UTC)"
+        data_type: string
+        
+      - name: conversion_event_time_ny
+        description: "Timestamp when the conversion event occurred in America/New_York timezone"
+        data_type: datetime
+        
+      - name: conversion_event_date_ny
+        description: "Date when the conversion event occurred in America/New_York timezone"
+        data_type: date
+        
+      - name: conversion_event_hour_ny
+        description: "Hour of the conversion event (0-23 in America/New_York timezone)"
+        data_type: int64
+        
+      - name: conversion_event_date_hour_ny
+        description: "Date and hour key for joining hourly data (format: YYYY-MM-DD_HH in America/New_York)"
+        data_type: string
+          
+      - name: updated_time
+        description: "Timestamp when the record was last updated"
+        data_type: timestamp
+        constraints:
+          - type: not_null
+        data_tests:
+          - not_null:
+              config:
+                # Only check records after 2024-01-01 when data quality improved
+                where: "conversion_event_date >= '2024-01-01'"
+          
+      - name: updated_date
+        description: "Date when the record was last updated (UTC timezone, derived from updated_time)"
+        data_type: date
+        constraints:
+          - type: not_null
+        data_tests:
+          - not_null:
+              config:
+                # Only check records after 2024-01-01 when data quality improved
+                where: "conversion_event_date >= '2024-01-01'"
+                
+      - name: updated_time_ny
+        description: "Timestamp when the record was last updated in America/New_York timezone"
+        data_type: datetime
+        
+      - name: updated_date_ny
+        description: "Date when the record was last updated in America/New_York timezone"
+        data_type: date
+          
+      - name: gclid
+        description: "Google Click ID for tracking ad attribution"
+        data_type: string
+        
+      - name: has_gclid
+        description: "Boolean flag indicating if GCLID is present"
+        data_type: boolean
+        
+      - name: gbraid
+        description: "Google's iOS App ID for Advertising - used for iOS app attribution"
+        data_type: string
+        
+      - name: has_gbraid
+        description: "Boolean flag indicating if GBRAID is present"
+        data_type: boolean
+        
+      - name: wbraid
+        description: "Web to App Bridging ID - used for privacy-safe web-to-app conversion tracking"
+        data_type: string
+        
+      - name: has_wbraid
+        description: "Boolean flag indicating if WBRAID is present"
+        data_type: boolean
+        
+      - name: hashed_email
+        description: "Hashed email address for privacy protection"
+        data_type: string
+        data_tests:
+          - is_hashed:
+              arguments:
+                severity: error
+                error_if: ">0"
+              config:
+                where: "hashed_email is not null and hashed_email != ''"
+        
+      - name: has_email
+        description: "Boolean flag indicating if email is present"
+        data_type: boolean
+        
+      - name: hashed_phone
+        description: "Hashed phone number for privacy protection"
+        data_type: string
+        data_tests:
+          - is_hashed:
+              arguments:
+                severity: error
+                error_if: ">0"
+              config:
+                where: "hashed_phone is not null and hashed_phone != ''"
+        
+      - name: has_phone
+        description: "Boolean flag indicating if phone is present"
+        data_type: boolean
+        
+      - name: minutes_to_latest_update
+        description: "Number of minutes between conversion event and last update"
+        data_type: int64
+        
+      - name: prev_lead_minutes
+        description: "Number of minutes since the previous lead's conversion event (ordered by conversion_event_time). NULL for the most recent lead."
+        data_type: int64
+      
+      # Additional date dimensions
+      - name: conversion_year
+        description: "Year of conversion event"
+        data_type: int64
+        
+      - name: conversion_month
+        description: "Month of conversion event (1-12)"
+        data_type: int64
+        
+      - name: conversion_quarter
+        description: "Quarter of conversion event (1-4)"
+        data_type: int64
+        
+      - name: conversion_day_of_month
+        description: "Day of month for conversion event (1-31)"
+        data_type: int64
+        
+      - name: conversion_day_of_week
+        description: "Day of week for conversion event (1=Sunday, 7=Saturday)"
+        data_type: int64
+        
+      - name: conversion_year_month
+        description: "Year and month formatted as YYYYMM"
+        data_type: string
+        
+      - name: conversion_year_week
+        description: "ISO year and week formatted as YYYYWW"
+        data_type: string
+        
+      - name: conversion_year_quarter
+        description: "Year and quarter formatted as YYYYQ#"
+        data_type: string
+        
+      - name: conversion_week_start_mon
+        description: "Monday of the conversion week"
+        data_type: date
+        
+      - name: conversion_week_start_sun
+        description: "Sunday of the conversion week"
+        data_type: date
+        
+      - name: conversion_month_start_date
+        description: "First day of the conversion month"
+        data_type: date
+        
+      - name: conversion_month_end_date
+        description: "Last day of the conversion month"
+        data_type: date
+        
+      - name: is_conversion_month_start
+        description: "True if conversion occurred on first day of month"
+        data_type: boolean
+        
+      - name: is_conversion_month_end
+        description: "True if conversion occurred on last day of month"
+        data_type: boolean
+        
+      - name: conversion_days_in_month
+        description: "Total days in the conversion month"
+        data_type: int64
+        
+      - name: conversion_remaining_days_in_month
+        description: "Days remaining in month including conversion day"
+        data_type: int64
+        
+      - name: _dbt_loaded_at
+        description: "Timestamp when the record was loaded by dbt"
+        data_type: timestamp
+        constraints:
+          - type: not_null
+        data_tests:
+          - not_null
+          
+      - name: conversion_value
+        description: "Monetary value of the conversion/lead"
+        data_type: float
+        
+      - name: main_service_line
+        description: "Primary service line requested by the lead"
+        data_type: string
+        
+      - name: has_service_line
+        description: "Boolean flag indicating if service line is present"
+        data_type: boolean
+        
+      - name: answer_business_goal
+        description: "Free-text business goals or requirements provided by the lead"
+        data_type: string
+        
+      - name: has_business_goal
+        description: "Boolean flag indicating if business goal is present"
+        data_type: boolean
+        
+      - name: answer_budget
+        description: "Budget information provided by the lead"
+        data_type: string
+        
+      - name: has_budget
+        description: "Boolean flag indicating if budget information is present"
+        data_type: boolean
+        
+      - name: answer_company_size
+        description: "Company size information provided by the lead"
+        data_type: string
+        
+      - name: has_company_size
+        description: "Boolean flag indicating if company size is present"
+        data_type: boolean
+        
+      - name: answer_location_preference
+        description: "Location preference information provided by the lead"
+        data_type: string
+        
+      - name: has_location_preference
+        description: "Boolean flag indicating if location preference is present"
+        data_type: boolean

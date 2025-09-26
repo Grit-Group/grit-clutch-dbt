@@ -1,0 +1,30 @@
+version: 2
+
+macros:
+  - name: clean_phone_number
+    description: >
+      Normalizes and validates phone numbers to E.164 format while detecting and nullifying invalid patterns.
+      Can return one or two columns based on parameters:
+      - The cleaned phone number in E.164 format or NULL if invalid (with optional alias)
+      - Optionally, a normalization method column describing how the number was processed
+      
+      The macro handles US/Canada number detection, duplicate country code removal, invalid pattern detection
+      (too short, too long, repeating digits, known placeholders), and proper E.164 formatting.
+    arguments:
+      - name: column_name
+        description: >
+          The column containing phone numbers to clean. Can contain numbers in various formats
+          including international, domestic, with or without country codes, and with various
+          delimiters and formatting characters.
+      - name: phone_alias
+        description: >
+          Optional alias for the cleaned phone column. If not provided or empty string, 
+          no alias is applied to the phone column. Default: '' (no alias)
+      - name: method_alias
+        description: >
+          Alias for the normalization method column when include_method is true.
+          Default: 'phone_normalization_method'
+      - name: include_method
+        description: >
+          Whether to include a second column with the normalization method used.
+          Default: false

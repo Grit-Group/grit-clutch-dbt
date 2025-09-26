@@ -1,0 +1,99 @@
+version: 2
+
+sources:
+  - name: clutch_to_grit
+    description: "Clutch data accessed via BigQuery"
+    database: grit-clutch
+    schema: clutch_to_grit 
+    
+    
+    tables:
+      - name: project_builder_leads
+        description: "Project builder leads data from Clutch that requires impersonating the service account clutch-data-viewer@grit-clutch.iam.gserviceaccount.com"
+        loaded_at_field: updated_time
+        config:
+          freshness:
+            warn_after: {count: 7, period: hour}
+            error_after: {count: 8, period: hour}
+        columns:
+          - name: order_id
+            description: "Unique identifier for the order"
+            data_type: string
+            data_tests:
+              - unique
+              - not_null
+          - name: status
+            description: "Current status of the lead"
+            data_type: string
+            data_tests:
+              - not_null
+          - name: conversion_event_time
+            description: "Timestamp when the conversion event occurred"
+            data_type: timestamp
+            data_tests:
+              - not_null
+          - name: updated_time
+            description: "Timestamp when the record was last updated"
+            data_type: timestamp
+            data_tests:
+              - not_null
+          - name: gclid
+            description: "Google Click ID for tracking ad attribution"
+            data_type: string
+          - name: hashed_email
+            description: "Hashed email address for privacy protection"
+            data_type: string
+          - name: hashed_phone
+            description: "Hashed phone number for privacy protection"
+            data_type: string
+          - name: lead_qualification
+            description: "Lead qualification level (High, Medium, Low, Not qualified, or NULL where NULL means not evaluated yet)"
+            data_type: string
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: ['High', 'Medium', 'Low', 'Not qualified']
+                    quote: true
+                  config:
+                    severity: warn
+                    warn_if: ">0"
+          - name: triage_status
+            description: "Status of lead triage process (approved, rejected, requires_review, or empty)"
+            data_type: string
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: ['', 'approved', 'rejected', 'requires_review']
+                    quote: true
+                  config:
+                    severity: warn
+                    warn_if: ">0"
+          - name: gbraid
+            description: "Google's iOS App ID for Advertising - used for iOS app attribution"
+            data_type: string
+          - name: wbraid
+            description: "Web to App Bridging ID - used for privacy-safe web-to-app conversion tracking"
+            data_type: string
+          - name: conversion_value
+            description: "Monetary value of the conversion/lead"
+            data_type: float
+            data_tests:
+              - dbt_utils.accepted_range:
+                  arguments:
+                    min_value: 0
+                  severity: warn
+          - name: answer_service_line
+            description: "Primary service line requested by the lead"
+            data_type: string
+          - name: answer_business_goal
+            description: "Free-text business goals or requirements provided by the lead"
+            data_type: string
+          - name: answer_budget
+            description: "Budget information provided by the lead"
+            data_type: string
+          - name: answer_company_size
+            description: "Company size information provided by the lead"
+            data_type: string
+          - name: answer_location_preference
+            description: "Location preference information provided by the lead"
+            data_type: string

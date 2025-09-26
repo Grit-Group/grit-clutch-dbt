@@ -1,0 +1,90 @@
+version: 2
+
+models:
+  - name: clutch_mart_pbl__company_website
+    description: "Mart model for PPL (Pay Per Lead) program leads with clutch_mart_pbl__company_website status"
+    columns:
+      - name: order_id
+        description: "Unique identifier for the order"
+      - name: status
+        description: "Current status of the lead"
+      - name: lead_qualification
+        description: "Lead qualification level (High, Medium, Low, Not qualified, or NULL where NULL means not evaluated yet)"
+      - name: is_qualified
+        description: "Boolean flag indicating if lead is qualified (true for Low/Medium/High, false for Not qualified, NULL for not evaluated yet)"
+      - name: conversion_event_time
+        description: "Timestamp when the conversion event occurred"
+      - name: conversion_event_date
+        description: "Date when the conversion event occurred"
+      - name: updated_time
+        description: "Timestamp when the record was last updated"
+      - name: updated_date
+        description: "Date when the record was last updated"
+      - name: gclid
+        description: "Google Click ID for tracking ad attribution"
+      - name: has_gclid
+        description: "Boolean flag indicating if GCLID is present"
+      - name: gbraid
+        description: "Google's iOS App ID for Advertising (iOS app attribution)"
+      - name: has_gbraid
+        description: "Boolean flag indicating if GBRAID is present"
+      - name: wbraid
+        description: "Web to App Bridging ID (privacy-safe web-to-app conversion tracking)"
+      - name: has_wbraid
+        description: "Boolean flag indicating if WBRAID is present"
+      - name: triage_status
+        description: "Triage status of the lead (approved, rejected, requires_review, or NULL)"
+      - name: has_triage_status
+        description: "Boolean flag indicating if triage status is present"
+      - name: hashed_email
+        description: "Hashed email address for privacy protection"
+      - name: has_email
+        description: "Boolean flag indicating if email is present"
+      - name: hashed_phone
+        description: "Hashed phone number for privacy protection"
+      - name: has_phone
+        description: "Boolean flag indicating if phone is present"
+      - name: minutes_to_latest_update
+        description: "Number of minutes between conversion event and last update"
+      - name: conversion_value
+        description: "Conversion value for the lead"
+      - name: main_service_line
+        description: "Main service line selected by the lead"
+      - name: has_service_line
+        description: "Boolean flag indicating if main service line is present"
+      - name: prev_lead_minutes
+        description: "Minutes since the previous lead conversion"
+      - name: conversion_year
+        description: "Year of conversion event"
+      - name: conversion_month
+        description: "Month of conversion event (1-12)"
+      - name: conversion_quarter
+        description: "Quarter of conversion event (1-4)"
+      - name: conversion_day_of_month
+        description: "Day of month for conversion event (1-31)"
+      - name: conversion_day_of_week
+        description: "Day of week for conversion event (1=Sunday, 7=Saturday)"
+      - name: conversion_year_month
+        description: "Year and month formatted as YYYYMM"
+      - name: conversion_year_week
+        description: "ISO year and week formatted as YYYYWW"
+      - name: conversion_year_quarter
+        description: "Year and quarter formatted as YYYYQ#"
+      - name: conversion_week_start_mon
+        description: "Monday of the conversion week"
+      - name: conversion_week_start_sun
+        description: "Sunday of the conversion week"
+      - name: conversion_month_start_date
+        description: "First day of the conversion month"
+      - name: conversion_month_end_date
+        description: "Last day of the conversion month"
+      - name: is_conversion_month_start
+        description: "True if conversion occurred on first day of month"
+      - name: is_conversion_month_end
+        description: "True if conversion occurred on last day of month"
+      - name: conversion_days_in_month
+        description: "Total days in the conversion month"
+      - name: conversion_remaining_days_in_month
+        description: "Days remaining in month including conversion day"
+      - name: _dbt_loaded_at
+        description: "Timestamp when the record was loaded by dbt"
