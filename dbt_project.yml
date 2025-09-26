@@ -34,9 +34,9 @@ clean-targets:         # directories to be removed by `dbt clean`
 models:
   +project: "grit-clutch"
   staging:
-    +schema: clutch_staging
+    +schema: dbt_clutch_staging
   mart:
-    +schema: clutch_mart
+    +schema: dbt_clutch_mart
 
 seeds:
   +enabled: false
@@ -49,10 +49,3 @@ vars:
   lead_gen_campaigns:
     - 'SEM Web Development - Lead Gen'
     - 'SEM Digital Marketing - Lead Gen'
-  cpql_goal: 270
-  monthly_budget_target: 115000
-
-# Run hooks to grant permissions after dbt operations
-on-run-end:
-  - "{{ grant_clutch_permissions() }}"
-

@@ -36,9 +36,9 @@ The project is configured for BigQuery and follows dbt best practices with stagi
 
 The project uses the following dbt packages (defined in `packages.yml`):
 
-- `dbt-labs/dbt_utils` (v1.3.0): Utility macros for common transformations
+- `dbt-labs/dbt_utils` (v1.3.1): Utility macros for common transformations
 - `dbt-labs/dbt_external_tables` (v0.11.1): External table management
-- `godatadriven/dbt_date` (v0.15.0): Date utility functions
+- `godatadriven/dbt_date` (v0.16.1): Date utility functions
 
 ## 🚀 Installation & Setup
 
@@ -65,36 +65,45 @@ Update your `~/.dbt/profiles.yml` to include the `grit_clutch_dbt` profile point
 grit-clutch-dbt/
 ├── models/
 │   ├── staging/                    # Raw data cleaning and standardization
-│   │   ├── clutch_pbl/             # Project Builder Leads staging
+│   │   ├── clutch_pbl/             # Project Builder Leads staging (5 models)
 │   │   │   ├── clutch_stg_pbl__project_builder_leads.sql
 │   │   │   ├── clutch_stg_pbl__project_builder_leads_v1-4.sql
 │   │   │   └── _source__clutch_pbl.yml
-│   │   ├── manual_classification/  # Business goal classification
+│   │   ├── manual_classification/  # Business goal classification (1 model)
 │   │   └── _source__google_sheets/ # Google Sheets data sources
 │   ├── mart/                       # Business logic and final models
-│   │   └── pbl/                   # PBL mart models
+│   │   └── pbl/                   # PBL mart models (12 models)
+│   │       ├── clutch_mart_pbl__brand_appearance.sql
 │   │       ├── clutch_mart_pbl__budget.sql
-│   │       ├── clutch_mart_pbl__location.sql
+│   │       ├── clutch_mart_pbl__business_goal.sql
+│   │       ├── clutch_mart_pbl__business_goal_for_manual_classification.sql
+│   │       ├── clutch_mart_pbl__company_name_description.sql
 │   │       ├── clutch_mart_pbl__company_size.sql
+│   │       ├── clutch_mart_pbl__company_website.sql
 │   │       ├── clutch_mart_pbl__contact_info.sql
-│   │       └── clutch_mart_pbl__brand_appearance.sql
-│   ├── performance/                # Performance tracking models
+│   │       ├── clutch_mart_pbl__contact_info_plus.sql
+│   │       ├── clutch_mart_pbl__location.sql
+│   │       ├── clutch_mart_pbl__ready_to_submit.sql
+│   │       ├── clutch_mart_pbl__submitted.sql
+│   │       └── clutch_mart_pbl__user_experience_priority.sql
+│   ├── performance/                # Performance tracking models (1 model)
 │   │   └── ppl_qualified_leads_daily.sql
 │   └── shared/
-│       └── utilities/              # Utility models
+│       └── utilities/              # Utility models (3 models)
 │           ├── dim_calendar.sql
 │           ├── metricflow_time_spine.sql
 │           └── metricflow_time_spine_hourly.sql
-├── macros/
-│   ├── grit-clutch/               # Clutch-specific macros
-│   ├── grit-shared/               # Shared utility macros
-│   ├── operations/                # Operational macros
-│   ├── check_rows_affected.sql
+├── macros/                         # 52 total macros
+│   ├── grit-clutch/               # Clutch-specific macros (44 files)
+│   │   └── Pattern analysis, clustering, and business logic macros
+│   ├── grit-shared/               # Shared utility macros (8 files)
+│   │   └── Data cleaning and transformation utilities
 │   ├── clean_url_from_form_data.sql
 │   ├── get_custom_schema.sql
 │   ├── grant_clutch_permissions.sql
 │   └── normalize_url_to_path.sql
 ├── seeds/                          # Static data files (disabled by default)
+│   └── grit-clutch/               # Google Ads search terms data
 ├── snapshots/                      # SCD Type 2 tracking
 │   └── clutch/                    # Clutch-specific snapshots
 ├── tests/                          # Custom data tests
@@ -140,12 +149,20 @@ grit-clutch-dbt/
 ### Mart Models
 
 #### PBL Analytics
-Located in `models/mart/pbl/`:
-- **`clutch_mart_pbl__budget`**: Budget analysis and aggregations
-- **`clutch_mart_pbl__location`**: Geographic data analysis
-- **`clutch_mart_pbl__company_size`**: Company size segmentation
-- **`clutch_mart_pbl__contact_info`**: Contact information processing
+Located in `models/mart/pbl/` (12 total models):
 - **`clutch_mart_pbl__brand_appearance`**: Brand visibility analytics
+- **`clutch_mart_pbl__budget`**: Budget analysis and aggregations
+- **`clutch_mart_pbl__business_goal`**: Business goals analysis
+- **`clutch_mart_pbl__business_goal_for_manual_classification`**: Business goals with manual classification
+- **`clutch_mart_pbl__company_name_description`**: Company information processing
+- **`clutch_mart_pbl__company_size`**: Company size segmentation
+- **`clutch_mart_pbl__company_website`**: Website data analysis
+- **`clutch_mart_pbl__contact_info`**: Contact information processing
+- **`clutch_mart_pbl__contact_info_plus`**: Enhanced contact information
+- **`clutch_mart_pbl__location`**: Geographic data analysis
+- **`clutch_mart_pbl__ready_to_submit`**: Submission readiness tracking
+- **`clutch_mart_pbl__submitted`**: Submitted leads tracking
+- **`clutch_mart_pbl__user_experience_priority`**: UX priority analysis
 
 ### Performance Models
 
@@ -160,21 +177,32 @@ Located in `models/mart/pbl/`:
 
 ## 🛠️ Custom Macros
 
-### URL Processing
+The project includes 52 custom macros organized by function:
+
+### Grit-Clutch Macros (44 files)
+Pattern analysis and business logic macros for lead qualification and clustering:
+- **Pattern Detection**: `get_*_pattern.sql` macros for identifying DIY, education, job, service, and tech patterns
+- **Clustering & Scoring**: `get_cluster_*` and `get_*_score` macros for lead scoring and recommendations
+- **Business Logic**: `is_*` macros for categorizing leads (e.g., `is_agency_firm`, `is_professional_b2b`, `is_price_sensitive`)
+
+### Grit-Shared Macros (8 files)
+Reusable data transformation utilities:
+- **`clean_email_address`**: Email standardization
+- **`clean_phone_number`**: Phone number formatting
+- **`abbreviate_country_name`**: Country code standardization
+- **`abbreviate_us_state_name`**: US state abbreviations
+- **`url_extract_host`**: Extract hostname from URLs
+- **`url_extract_path`**: Extract path from URLs
+- **`position_bucket`**: Position categorization
+
+### Core Macros
 - **`clean_url_from_form_data`**: Cleans and standardizes URLs from form submissions
 - **`normalize_url_to_path`**: Normalizes URL paths for consistent analysis
-
-### Schema Management
 - **`get_custom_schema`**: Implements custom schema naming strategy
-  - Staging models: `clutch_staging` schema
-  - Mart models: `clutch_mart` schema
-
-### Permissions
+  - Staging models: `dbt_clutch_staging` schema
+  - Mart models: `dbt_clutch_mart` schema
 - **`grant_clutch_permissions`**: Grants appropriate BigQuery permissions after model creation
   - Automatically runs after dbt operations via `on-run-end` hook
-
-### Testing
-- **`check_rows_affected`**: Validates that DML operations affect expected number of rows
 
 ## 🏃‍♂️ Running the Project
 
@@ -250,19 +278,13 @@ vars:
   lead_gen_campaigns:
     - 'SEM Web Development - Lead Gen'
     - 'SEM Digital Marketing - Lead Gen'
-  cpql_goal: 270
-  monthly_budget_target: 115000
 ```
 
 ### Schema Configuration
 
 - **Project**: `grit-clutch` (BigQuery project)
-- **Staging Schema**: `clutch_staging`
-- **Mart Schema**: `clutch_mart`
-
-### Hooks
-
-- **Post-run**: Automatically grants permissions using `grant_clutch_permissions()` macro
+- **Staging Schema**: `dbt_clutch_staging`
+- **Mart Schema**: `dbt_clutch_mart`
 
 ## 🤝 Contributing
 
